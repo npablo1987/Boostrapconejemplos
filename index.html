@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprende Bootstrap — Guía Interactiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header class="topbar" id="topbar">
+  <nav class="topbar__inner">
+    <a href="#inicio" class="brand">
+      <span class="brand__mark">B</span>
+      <span class="brand__text">Aprende <strong>Bootstrap</strong></span>
+    </a>
+    <button class="navToggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="navLinks" id="navLinks">
+      <li><a href="#que-es" class="navLink">Qué es</a></li>
+      <li><a href="#instalacion" class="navLink">Instalación</a></li>
+      <li><a href="#grid" class="navLink">Grid</a></li>
+      <li><a href="#breakpoints" class="navLink">Breakpoints</a></li>
+      <li><a href="#componentes" class="navLink">Componentes</a></li>
+      <li><a href="#utilidades" class="navLink">Utilidades</a></li>
+      <li><a href="#playground" class="navLink">Playground</a></li>
+      <li><a href="#cheatsheet" class="navLink">Cheatsheet</a></li>
+    </ul>
+    <button class="themeToggle" id="themeToggle" aria-label="Cambiar tema">
+      <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+    </button>
+  </nav>
+  <div class="progressBar" id="progressBar"></div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio">
+  <div class="hero__glow"></div>
+  <div class="wrap hero__inner">
+    <span class="eyebrow">Guía interactiva · Bootstrap 5.3</span>
+    <h1>Entiende <span class="grad">Bootstrap</span><br>construyendo, no solo leyendo</h1>
+    <p class="hero__lead">Un framework CSS/JS que te da un sistema de rejilla, componentes listos y utilidades para maquetar rápido y responsive. Aquí lo tocas: cambia el grid, simula pantallas, edita componentes y mira el código actualizarse en vivo.</p>
+    <div class="hero__cta">
+      <a href="#grid" class="btn btn--primary">Empezar a jugar</a>
+      <a href="#cheatsheet" class="btn btn--ghost">Ver cheatsheet</a>
+    </div>
+    <div class="hero__stats">
+      <div class="stat"><strong>12</strong><span>columnas de grid</span></div>
+      <div class="stat"><strong>6</strong><span>breakpoints</span></div>
+      <div class="stat"><strong>25+</strong><span>componentes</span></div>
+      <div class="stat"><strong>0</strong><span>líneas de config</span></div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<!-- ===== QUÉ ES ===== -->
+<section class="section" id="que-es">
+  <div class="wrap">
+    <h2 class="section__title"><span class="num">01</span> ¿Qué es Bootstrap?</h2>
+    <p class="section__lead">Bootstrap es una librería de CSS y JavaScript que resuelve tres problemas de golpe: <strong>maquetar</strong>, <strong>componer UI</strong> y <strong>hacerlo responsive</strong>, sin escribir CSS desde cero.</p>
+
+    <div class="pillars">
+      <article class="pillar">
+        <div class="pillar__icon">▦</div>
+        <h3>Sistema de Grid</h3>
+        <p>Una rejilla de <strong>12 columnas</strong> basada en Flexbox. Divides el ancho con clases como <code>col-4</code> o <code>col-md-6</code> en vez de calcular porcentajes a mano.</p>
+      </article>
+      <article class="pillar">
+        <div class="pillar__icon">⬡</div>
+        <h3>Componentes</h3>
+        <p>Botones, tarjetas, navbars, modales, carruseles… HTML + clases ya diseñadas y accesibles, listas para usar.</p>
+      </article>
+      <article class="pillar">
+        <div class="pillar__icon">✎</div>
+        <h3>Utilidades</h3>
+        <p>Clases de una sola responsabilidad — <code>mt-3</code>, <code>d-flex</code>, <code>text-center</code> — para ajustar espaciado, color o layout sin salir del HTML.</p>
+      </article>
+      <article class="pillar">
+        <div class="pillar__icon">⇔</div>
+        <h3>Responsive</h3>
+        <p>Todo el sistema está pensado "mobile-first": las reglas se aplican desde el móvil hacia arriba usando breakpoints (<code>sm</code>, <code>md</code>, <code>lg</code>…).</p>
+      </article>
+    </div>
+
+    <div class="howItWorks">
+      <h3>¿Cómo funciona por dentro?</h3>
+      <ol class="steps">
+        <li><strong>1. Cargas el CSS.</strong> Un único archivo (<code>bootstrap.min.css</code>) define miles de clases reutilizables.</li>
+        <li><strong>2. Escribes HTML con esas clases.</strong> En vez de crear tus propias reglas CSS, combinas clases existentes: <code>&lt;button class="btn btn-primary"&gt;</code>.</li>
+        <li><strong>3. (Opcional) cargas el JS.</strong> Para componentes interactivos (modal, dropdown, carrusel) Bootstrap añade comportamiento con <code>data-bs-*</code> atributos, sin que escribas JavaScript.</li>
+        <li><strong>4. El navegador hace el resto.</strong> Media queries internas cambian el layout según el ancho de pantalla automáticamente.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INSTALACIÓN ===== -->
+<section class="section section--alt" id="instalacion">
+  <div class="wrap">
+    <h2 class="section__title"><span class="num">02</span> Instalación</h2>
+    <p class="section__lead">Dos formas de empezar: pegar un CDN (sin instalar nada) o usarlo como paquete npm en un proyecto con bundler.</p>
+
+    <div class="codeTabs" data-codetabs>
+      <div class="codeTabs__nav">
+        <button class="codeTabs__btn is-active" data-tab="cdn">CDN</button>
+        <button class="codeTabs__btn" data-tab="npm">npm</button>
+        <button class="codeTabs__btn" data-tab="html">HTML base</button>
+      </div>
+      <div class="codeTabs__panels">
+        <div class="codeTabs__panel is-active" data-panel="cdn">
+          <pre><code>&lt;!-- En el &lt;head&gt; --&gt;
+&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+
+&lt;!-- Antes de cerrar &lt;/body&gt; --&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;</code></pre>
+          <button class="copyBtn" data-copy-target>Copiar</button>
+        </div>
+        <div class="codeTabs__panel" data-panel="npm">
+          <pre><code>npm install bootstrap
+
+// En tu JS/CSS de entrada
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap/dist/js/bootstrap.bundle.min.js';</code></pre>
+          <button class="copyBtn" data-copy-target>Copiar</button>
+        </div>
+        <div class="codeTabs__panel" data-panel="html">
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;link href="...bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1 class="text-primary">¡Hola Bootstrap!&lt;/h1&gt;
+  &lt;script src="...bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          <button class="copyBtn" data-copy-target>Copiar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GRID ===== -->
+<section class="section" id="grid">
+  <div class="wrap">
+    <h2 class="section__title"><span class="num">03</span> El sistema de Grid (12 columnas)</h2>
+    <p class="section__lead">Cada <code>.row</code> se divide en <strong>12 unidades</strong>. Una columna <code>col-4</code> ocupa 4/12 (un tercio). Mueve los controles y observa cómo cambia el HTML generado y el resultado real.</p>
+
+    <div class="demo">
+      <div class="demo__controls">
+        <div class="control">
+          <label>Columnas por fila</label>
+          <div class="btnGroup" id="gridCols" data-value="3">
+            <button data-val="1">1</button>
+            <button data-val="2">2</button>
+            <button data-val="3" class="is-active">3</button>
+            <button data-val="4">4</button>
+            <button data-val="6">6</button>
+            <button data-val="12">12</button>
+          </div>
+        </div>
+        <div class="control">
+          <label>Breakpoint de la clase</label>
+          <div class="btnGroup" id="gridBreak" data-value="md">
+            <button data-val="">xs</button>
+            <button data-val="sm">sm</button>
+            <button data-val="md" class="is-active">md</button>
+            <button data-val="lg">lg</button>
+            <button data-val="xl">xl</button>
+          </div>
+        </div>
+        <div class="control">
+          <label>Contenedor</label>
+          <div class="btnGroup" id="gridContainer" data-value="container">
+            <button data-val="container" class="is-active">container</button>
+            <button data-val="container-fluid">container-fluid</button>
+          </div>
+        </div>
+        <div class="control">
+          <label>Separación (gutter) <span id="gridGapVal">3</span></label>
+          <input type="range" min="0" max="5" value="3" id="gridGap" class="slider">
+        </div>
+      </div>
+
+      <div class="demo__stage">
+        <iframe id="gridFrame" class="demo__frame" title="Vista previa del grid"></iframe>
+      </div>
+
+      <div class="demo__code">
+        <div class="demo__codeHead">
+          <span>HTML generado</span>
+          <button class="copyBtn" id="gridCopy">Copiar</button>
+        </div>
+        <pre><code id="gridCode"></code></pre>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Tip:</strong> las clases se pueden combinar por breakpoint: <code>col-12 col-md-6 col-lg-4</code> significa "una columna en móvil, dos en tablet, tres en escritorio". Así defines el comportamiento responsive sin media queries propias.
+    </div>
+  </div>
+</section>
+
+<!-- ===== BREAKPOINTS ===== -->
+<section class="section section--alt" id="breakpoints">
+  <div class="wrap">
+    <h2 class="section__title"><span class="num">04</span> Breakpoints responsive</h2>
+    <p class="section__lead">Bootstrap define 6 anchos de referencia. Las clases con sufijo (<code>-sm</code>, <code>-md</code>…) se activan <strong>desde</strong> ese ancho hacia arriba (mobile-first). Simula distintos dispositivos:</p>
+
+    <div class="bpSwitch" id="bpSwitch">
+      <button data-bp="xs" data-w="375" class="is-active">XS<span>&lt;576px</span></button>
+      <button data-bp="sm" data-w="576">SM<span>≥576px</span></button>
+      <button data-bp="md" data-w="768">MD<span>≥768px</span></button>
+      <button data-bp="lg" data-w="992">LG<span>≥992px</span></button>
+      <button data-bp="xl" data-w="1200">XL<span>≥1200px</span></button>
+      <button data-bp="xxl" data-w="1400">XXL<span>≥1400px</span></button>
+    </div>
+
+    <div class="device" id="deviceWrap">
+      <div class="device__label">Ancho simulado: <strong id="deviceWidthLabel">375px</strong> · Breakpoint activo: <strong id="deviceBpLabel">xs</strong></div>
+      <div class="device__frameWrap" id="deviceFrameWrap">
+        <iframe id="bpFrame" class="device__frame" title="Simulador de breakpoints"></iframe>
+      </div>
+    </div>
+
+    <div class="bpTableWrap">
+      <table class="bpTable">
+        <thead><tr><th>Breakpoint</th><th>Infijo de clase</th><th>Ancho mínimo</th><th>Contenedor máx.</th></tr></thead>
+        <tbody>
+          <tr><td>Extra small</td><td><code>(ninguno)</code></td><td>&lt;576px</td><td>100%</td></tr>
+          <tr><td>Small</td><td><code>sm</code></td><td>≥576px</td><td>540px</td></tr>
+          <tr><td>Medium</td><td><code>md</code></td><td>≥768px</td><td>720px</td></tr>
+          <tr><td>Large</td><td><code>lg</code></td><td>≥992px</td><td>960px</td></tr>
+          <tr><td>Extra large</td><td><code>xl</code></td><td>≥1200px</td><td>1140px</td></tr>
+          <tr><td>Extra extra large</td><td><code>xxl</code></td><td>≥1400px</td><td>1320px</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPONENTES ===== -->
+<section class="section" id="componentes">
+  <div class="wrap">
+    <h2 class="section__title"><span class="num">05</span> Componentes</h2>
+    <p class="section__lead">Bloques de HTML + clases (y a veces JS) ya diseñados. Elige uno, mira el resultado real y copia el código.</p>
+
+    <div class="compGallery">
+      <div class="compGallery__list" id="compList"></div>
+      <div class="compGallery__view">
+        <div class="demo__stage">
+          <iframe id="compFrame" class="demo__frame" title="Vista previa del componente"></iframe>
+        </div>
+        <div class="demo__code">
+          <div class="demo__codeHead">
+            <span id="compTitle">Componente</span>
+            <button class="copyBtn" id="compCopy">Copiar</button>
+          </div>
+          <pre><code id="compCode"></code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UTILIDADES ===== -->
+<section class="section section--alt" id="utilidades">
+  <div class="wrap">
+    <h2 class="section__title"><span class="num">06</span> Clases de utilidad</h2>
+    <p class="section__lead">Clases pequeñas y directas para ajustar espaciado o layout sin escribir CSS. Se leen como reglas: <code>propiedad-lado-tamaño</code>.</p>
+
+    <div class="utilTabs">
+      <button class="utilTabs__btn is-active" data-util="spacing">Espaciado (margin / padding)</button>
+      <button class="utilTabs__btn" data-util="flex">Flexbox (d-flex)</button>
+    </div>
+
+    <!-- SPACING -->
+    <div class="utilPanel is-active" data-utilpanel="spacing">
+      <div class="demo">
+        <div class="demo__controls">
+          <div class="control">
+            <label>Propiedad</label>
+            <div class="btnGroup" id="spProp" data-value="m">
+              <button data-val="m" class="is-active">margin (m)</button>
+              <button data-val="p">padding (p)</button>
+            </div>
+          </div>
+          <div class="control">
+            <label>Lado</label>
+            <div class="btnGroup" id="spSide" data-value="">
+              <button data-val="" class="is-active">all</button>
+              <button data-val="t">top</button>
+              <button data-val="b">bottom</button>
+              <button data-val="s">start</button>
+              <button data-val="e">end</button>
+              <button data-val="x">x</button>
+              <button data-val="y">y</button>
+            </div>
+          </div>
+          <div class="control">
+            <label>Tamaño <span id="spSizeVal">3</span></label>
+            <input type="range" min="0" max="5" value="3" id="spSize" class="slider">
+          </div>
+        </div>
+        <div class="demo__stage">
+          <iframe id="spFrame" class="demo__frame" title="Vista previa de espaciado"></iframe>
+        </div>
+        <div class="demo__code">
+          <div class="demo__codeHead"><span>Clase generada</span><button class="copyBtn" id="spCopy">Copiar</button></div>
+          <pre><code id="spCode"></code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLEX -->
+    <div class="utilPanel" data-utilpanel="flex">
+      <div class="demo">
+        <div class="demo__controls">
+          <div class="control">
+            <label>justify-content</label>
+            <select id="flexJustify" class="select">
+              <option value="start">start</option>
+              <option value="center">center</option>
+              <option value="end">end</option>
+              <option value="between" selected>between</option>
+              <option value="around">around</option>
+              <option value="evenly">evenly</option>
+            </select>
+          </div>
+          <div class="control">
+            <label>align-items</label>
+            <select id="flexAlign" class="select">
+              <option value="start">start</option>
+              <option value="center" selected>center</option>
+              <option value="end">end</option>
+              <option value="stretch">stretch</option>
+            </select>
+          </div>
+          <div class="control">
+            <label>flex-direction</label>
+            <select id="flexDir" class="select">
+              <option value="row" selected>row</option>
+              <option value="row-reverse">row-reverse</option>
+              <option value="column">column</option>
+              <option value="column-reverse">column-reverse</option>
+            </select>
+          </div>
+        </div>
+        <div class="demo__stage">
+          <iframe id="flexFrame" class="demo__frame" title="Vista previa de flexbox"></iframe>
+        </div>
+        <div class="demo__code">
+          <div class="demo__codeHead"><span>Clases generadas</span><button class="copyBtn" id="flexCopy">Copiar</button></div>
+          <pre><code id="flexCode"></code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PLAYGROUND ===== -->
+<section class="section" id="playground">
+  <div class="wrap">
+    <h2 class="section__title"><span class="num">07</span> Playground libre</h2>
+    <p class="section__lead">Escribe tu propio HTML con clases de Bootstrap y mira el resultado al instante. Prueba también con un ejemplo de partida.</p>
+
+    <div class="playground">
+      <div class="playground__toolbar">
+        <label for="presetSelect">Ejemplo:</label>
+        <select id="presetSelect" class="select">
+          <option value="navbar">Navbar</option>
+          <option value="card">Tarjeta (Card)</option>
+          <option value="form">Formulario</option>
+          <option value="grid">Grid</option>
+          <option value="alert">Alertas</option>
+          <option value="modal">Modal</option>
+        </select>
+        <button class="btn btn--small" id="resetPlayground">Reiniciar</button>
+      </div>
+      <div class="playground__body">
+        <textarea id="playgroundEditor" class="playground__editor" spellcheck="false"></textarea>
+        <iframe id="playgroundFrame" class="playground__frame" title="Resultado del playground"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHEATSHEET ===== -->
+<section class="section section--alt" id="cheatsheet">
+  <div class="wrap">
+    <h2 class="section__title"><span class="num">08</span> Cheatsheet rápido</h2>
+    <p class="section__lead">Busca una clase o concepto para recordarlo rápido.</p>
+
+    <input type="text" id="cheatSearch" class="cheatSearch" placeholder="Buscar: por ejemplo 'flex', 'color', 'sombra'...">
+
+    <div class="cheatTableWrap">
+      <table class="cheatTable">
+        <thead><tr><th>Clase</th><th>Categoría</th><th>Qué hace</th></tr></thead>
+        <tbody id="cheatBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>Hecho para aprender Bootstrap tocando código. Los ejemplos usan Bootstrap 5.3 vía CDN dentro de iframes aislados.</p>
+    <a href="#inicio" class="backToTop">↑ Volver arriba</a>
+  </div>
+</footer>
+
+<script src="js/script.js" defer></script>
+</body>
+</html>
